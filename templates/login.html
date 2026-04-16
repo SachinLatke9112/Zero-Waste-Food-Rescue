@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div class="card p-4 shadow-lg" style="width: 400px; border-radius: 15px;">
+    
+    <h3 class="text-center mb-3 text-success">🌱 Zero Waste Login</h3>
+    <p class="text-center text-muted">Reduce waste. Share food. Help society.</p>
+
+    <form method="POST" id="loginForm">
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label>Email</label>
+        <div class="input-group">
+          <span class="input-group-text">📧</span>
+          <input type="email" name="email" id="email" class="form-control" placeholder="Enter your email" required>
+        </div>
+        <small class="text-danger" id="emailError"></small>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label>Password</label>
+        <div class="input-group">
+          <span class="input-group-text">🔒</span>
+          <input type="password" name="password" id="password" class="form-control" placeholder="Enter password" required>
+          <button type="button" class="btn btn-outline-secondary" onclick="togglePassword()">👁️</button>
+        </div>
+        <small class="text-danger" id="passwordError"></small>
+      </div>
+
+      <!-- Remember + Forgot -->
+      <div class="d-flex justify-content-between mb-3">
+        <div>
+          <input type="checkbox" id="remember"> Remember me
+        </div>
+        <a href="#" class="text-success">Forgot Password?</a>
+      </div>
+
+      <!-- Button -->
+      <button type="submit" class="btn btn-success w-100" id="loginBtn">
+        Login
+      </button>
+
+      <!-- Register -->
+      <p class="text-center mt-3">
+        Don't have an account? <a href="/register" class="text-success">Register</a>
+      </p>
+
+    </form>
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+  function togglePassword() {
+    let pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+  }
+
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let valid = true;
+
+    // Reset errors
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("passwordError").innerText = "";
+
+    // Email validation
+    if (!email.includes("@")) {
+      document.getElementById("emailError").innerText = "Enter valid email";
+      valid = false;
+    }
+
+    // Password validation
+    if (password.length < 6) {
+      document.getElementById("passwordError").innerText = "Password must be at least 6 characters";
+      valid = false;
+    }
+
+    if (!valid) {
+      e.preventDefault();
+    } else {
+      // Loading effect
+      let btn = document.getElementById("loginBtn");
+      btn.innerText = "Logging in...";
+      btn.disabled = true;
+    }
+  });
+</script>
+
+{% endblock %}

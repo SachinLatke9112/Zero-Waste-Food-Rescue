@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 90vh;">
+  <div class="card p-4 shadow-lg" style="width: 420px; border-radius: 15px;">
+    
+    <h3 class="text-center text-success mb-2">🌱 Create Account</h3>
+    <p class="text-center text-muted">Join the Zero Waste Movement</p>
+
+    <form method="POST" id="registerForm">
+
+      <!-- Full Name -->
+      <div class="mb-3">
+        <label>Full Name</label>
+        <div class="input-group">
+          <span class="input-group-text">👤</span>
+          <input type="text" name="name" id="name" class="form-control" placeholder="Enter your name" required>
+        </div>
+        <small class="text-danger" id="nameError"></small>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label>Email</label>
+        <div class="input-group">
+          <span class="input-group-text">📧</span>
+          <input type="email" name="email" id="email" class="form-control" placeholder="Enter your email" required>
+        </div>
+        <small class="text-danger" id="emailError"></small>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label>Password</label>
+        <div class="input-group">
+          <span class="input-group-text">🔒</span>
+          <input type="password" name="password" id="password" class="form-control" placeholder="Enter password" required>
+          <button type="button" class="btn btn-outline-secondary" onclick="togglePassword()">👁️</button>
+        </div>
+        <small class="text-danger" id="passwordError"></small>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-3">
+        <label>Confirm Password</label>
+        <div class="input-group">
+          <span class="input-group-text">🔐</span>
+          <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm password" required>
+        </div>
+        <small class="text-danger" id="confirmError"></small>
+      </div>
+
+      <!-- Role Selection -->
+      <div class="mb-3">
+        <label>Select Role</label>
+        <select name="role" id="role" class="form-select">
+          <option value="donor">🍱 Donor (Give Food)</option>
+          <option value="receiver">🤝 Receiver (Get Food)</option>
+        </select>
+      </div>
+
+      <!-- Button -->
+      <button type="submit" class="btn btn-success w-100" id="registerBtn">
+        Register
+      </button>
+
+      <!-- Login link -->
+      <p class="text-center mt-3">
+        Already have an account? <a href="/login" class="text-success">Login</a>
+      </p>
+
+    </form>
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+  function togglePassword() {
+    let pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+  }
+
+  document.getElementById("registerForm").addEventListener("submit", function(e) {
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    let valid = true;
+
+    // Reset errors
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("passwordError").innerText = "";
+    document.getElementById("confirmError").innerText = "";
+
+    // Name validation
+    if (name.length < 3) {
+      document.getElementById("nameError").innerText = "Name must be at least 3 characters";
+      valid = false;
+    }
+
+    // Email validation
+    if (!email.includes("@")) {
+      document.getElementById("emailError").innerText = "Enter valid email";
+      valid = false;
+    }
+
+    // Password validation
+    if (password.length < 6) {
+      document.getElementById("passwordError").innerText = "Password must be at least 6 characters";
+      valid = false;
+    }
+
+    // Confirm password check
+    if (password !== confirmPassword) {
+      document.getElementById("confirmError").innerText = "Passwords do not match";
+      valid = false;
+    }
+
+    if (!valid) {
+      e.preventDefault();
+    } else {
+      let btn = document.getElementById("registerBtn");
+      btn.innerText = "Creating Account...";
+      btn.disabled = true;
+    }
+  });
+</script>
+
+{% endblock %}

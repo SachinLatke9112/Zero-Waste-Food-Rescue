@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-success mb-4">📥 Requests for Your Food</h2>
+
+<!-- Search -->
+<div class="mb-3">
+  <input type="text" id="searchInput" class="form-control" placeholder="🔍 Search by food or receiver...">
+</div>
+
+{% if requests %}
+<div class="row" id="requestContainer">
+  
+  {% for req in requests %}
+  <div class="col-md-6 request-card" 
+       data-food="{{ req.food.title }}" 
+       data-user="{{ req.receiver.name }}">
+
+    <div class="card shadow-sm mb-4 border-0 request-hover">
+      
+      <div class="card-body">
+        <h5 class="text-success">🍱 {{ req.food.title }}</h5>
+        
+        <p>
+          Requested by <strong>{{ req.receiver.name }}</strong><br>
+          📧 {{ req.receiver.email }}
+        </p>
+
+        <p class="text-muted">📍 {{ req.food.location }}</p>
+
+        <!-- Contact -->
+        <a href="mailto:{{ req.receiver.email }}" class="btn btn-sm btn-outline-primary">
+          📩 Contact
+        </a>
+
+      </div>
+
+      <div class="card-footer bg-white">
+        <form method="POST" action="{{ url_for('complete_food', food_id=req.food.id) }}" onsubmit="return confirmComplete()">
+          <button type="submit" class="btn btn-outline-danger w-100">
+            ✅ Mark as Completed
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+  {% endfor %}
+
+</div>
+{% else %}
+<p>No requests yet.</p>
+{% endif %}
+
+<!-- Toast -->
+<div class="toast position-fixed bottom-0 end-0 p-3" id="toastMsg">
+  <div class="toast-body bg-success text-white">
+    Food marked as completed!
+  </div>
+</div>
+
+<!-- CSS -->
+<style>
+.request-hover:hover {
+  transform: scale(1.02);
+  transition: 0.3s;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+</style>
+
+<!-- JavaScript -->
+<script>
+
+  // Search
+  document.getElementById("searchInput").addEventListener("keyup", function() {
+    let value = this.value.toLowerCase();
+    document.querySelectorAll(".request-card").forEach(card => {
+      let food = card.getAttribute("data-food").toLowerCase();
+      let user = card.getAttribute("data-user").toLowerCase();
+      card.style.display = (food.includes(value) || user.includes(value)) ? "block" : "none";
+    });
+  });
+
+  // Confirm before completing
+  function confirmComplete() {
+    let confirmAction = confirm("Are you sure you want to mark this food as completed?");
+    if (confirmAction) {
+      setTimeout(showToast, 300);
+      return true;
+    }
+    return false;
+  }
+
+  // Toast
+  function showToast() {
+    let toast = new bootstrap.Toast(document.getElementById('toastMsg'));
+    toast.show();
+  }
+
+</script>
+
+{% endblock %}

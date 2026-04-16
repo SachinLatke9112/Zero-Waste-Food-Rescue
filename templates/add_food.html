@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container d-flex justify-content-center">
+  <div class="card p-4 shadow-lg mt-4" style="width: 500px; border-radius: 15px;">
+    
+    <h3 class="text-center text-success mb-2">🍱 Add Food Donation</h3>
+    <p class="text-center text-muted">Share surplus food and reduce waste</p>
+
+    <form method="POST" enctype="multipart/form-data" id="foodForm">
+
+      <!-- Title -->
+      <div class="mb-3">
+        <label>Food Title</label>
+        <div class="input-group">
+          <span class="input-group-text">🍛</span>
+          <input type="text" name="title" id="title" class="form-control" placeholder="e.g. Veg Biryani" required>
+        </div>
+        <small class="text-danger" id="titleError"></small>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label>Description</label>
+        <textarea name="description" id="description" class="form-control" placeholder="Food details, quantity, etc." required></textarea>
+        <small class="text-danger" id="descError"></small>
+      </div>
+
+      <!-- Location -->
+      <div class="mb-3">
+        <label>Location</label>
+        <div class="input-group">
+          <span class="input-group-text">📍</span>
+          <input type="text" name="location" id="location" class="form-control" placeholder="Enter pickup location" required>
+        </div>
+      </div>
+
+      <!-- Expiry Time -->
+      <div class="mb-3">
+        <label>Expiry Time</label>
+        <input type="datetime-local" name="expiry" id="expiry" class="form-control" required>
+      </div>
+
+      <!-- Image Upload -->
+      <div class="mb-3">
+        <label>Upload Image</label>
+        <input type="file" name="image" id="image" class="form-control" accept="image/*" onchange="previewImage(event)">
+        <img id="preview" src="#" class="mt-2" style="display:none; width:100%; border-radius:10px;">
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-success w-100" id="submitBtn">
+        Add Food
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<!-- CSS -->
+<style>
+.card:hover {
+  transform: scale(1.02);
+  transition: 0.3s;
+}
+</style>
+
+<!-- JavaScript -->
+<script>
+
+  // Image preview
+  function previewImage(event) {
+    let reader = new FileReader();
+    reader.onload = function(){
+      let output = document.getElementById('preview');
+      output.src = reader.result;
+      output.style.display = "block";
+    };
+    reader.readAsDataURL(event.target.files[0]);
+  }
+
+  // Validation
+  document.getElementById("foodForm").addEventListener("submit", function(e) {
+    let title = document.getElementById("title").value.trim();
+    let desc = document.getElementById("description").value.trim();
+    let valid = true;
+
+    document.getElementById("titleError").innerText = "";
+    document.getElementById("descError").innerText = "";
+
+    if (title.length < 3) {
+      document.getElementById("titleError").innerText = "Title must be at least 3 characters";
+      valid = false;
+    }
+
+    if (desc.length < 10) {
+      document.getElementById("descError").innerText = "Description must be at least 10 characters";
+      valid = false;
+    }
+
+    if (!valid) {
+      e.preventDefault();
+    } else {
+      let btn = document.getElementById("submitBtn");
+      btn.innerText = "Uploading...";
+      btn.disabled = true;
+    }
+  });
+
+</script>
+
+{% endblock %}
